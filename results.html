@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification | PSAI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <header id="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Para Shooting Logo" class="logo">
+                <div class="logo-text">
+                    <div class="logo-title">Para Shooting</div>
+                    <div class="logo-subtitle">Association of India</div>
+                </div>
+            </div>
+            <nav id="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="events.html">Events</a>
+                <a href="results.html" class="active">Results</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <svg id="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg id="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" style="display: none;">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="downloads.html">Downloads</a>
+            <a href="events.html">Events</a>
+            <a href="results.html" class="active">Results</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+    <section class="page-hero">
+        <div class="page-hero-content container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Result</span>
+            </div>
+            <h1>Check your Result</h1>
+            <p>This result is organized by the official directory of Para Shooting Association of India.</p>
+        </div>
+    </section>
+    <section class="form-section">
+        <h2>Result Lookup</h2>
+
+        <form id="resultForm">
+            <input type="text" id="resultRegNo" placeholder="Registration Number" required />
+            <button type="submit">Check Result</button>
+        </form>
+
+        <p class="link-text">
+            <a onclick="toggleForgot()">Forgot Registration Number?</a>
+        </p>
+        <div id="resultOutput"></div>
+    </section>
+    <section class="form-section hidden" id="forgotBox">
+        <h3>Find Your Registration Number</h3>
+        <form id="forgotForm">
+            <input type="text" id="fName" placeholder="Full Name" required />
+            <input type="tel" id="fPhone" placeholder="Mobile Number" required />
+            <input type="email" id="fEmail" placeholder="Email Address" required />
+            <button type="submit">Find Registration Number</button>
+        </form>
+        <div id="forgotOutput"></div>
+    </section>
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="logo.png" alt="Para Shooting Logo" class="footer-logo">
+                    <p>Empowering para athletes to achieve excellence in shooting sports.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="events.html">Events</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@parashooting.in</p>
+                    <p>Phone: +91 11 1234 5678</p>
+                    <p>New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Para Shooting Association of India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", updateCartCount);
+
+        function toggleForgot() {
+            const box = document.getElementById("forgotBox");
+            if (box) box.classList.toggle("hidden");
+        }
+
+        const resultForm = document.getElementById("resultForm");
+
+        if (resultForm) {
+            resultForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const regNo = document.getElementById("resultRegNo").value.trim();
+                const output = document.getElementById("resultOutput");
+
+                output.innerHTML = "Fetching result...";
+
+                const res = await fetch(`${API_URL}?result=${encodeURIComponent(regNo)}`);
+                const data = await res.json();
+
+                if (data.success) {
+                    output.innerHTML = `
+        <p><strong>Name:</strong> ${data.name}</p>
+        <p><strong>Event:</strong> ${data.eventTitle}</p>
+        <p><strong>Category:</strong> ${data.category}</p>
+        <p><strong>Result:</strong> ${data.result}</p>
+      `;
+                } else {
+                    output.innerHTML = "<p>No result found.</p>";
+                }
+            });
+        }
+
+        const forgotForm = document.getElementById("forgotForm");
+
+        if (forgotForm) {
+            forgotForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById("fName").value.trim();
+                const phone = document.getElementById("fPhone").value.trim();
+                const email = document.getElementById("fEmail").value.trim();
+                const output = document.getElementById("forgotOutput");
+
+                output.innerHTML = "Searching...";
+
+                const params = new URLSearchParams({
+                    findReg: "1",
+                    name,
+                    phone,
+                    email
+                });
+
+                const res = await fetch(`${API_URL}?${params.toString()}`);
+                const data = await res.json();
+
+                if (data.success) {
+                    output.innerHTML = `<p>Your Registration Number: <strong>${data.regNo}</strong></p>`;
+                } else {
+                    output.innerHTML = "<p>No matching registration found.</p>";
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

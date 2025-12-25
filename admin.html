@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PSAI Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            padding: 40px;
+            background: #f5f7fb;
+        }
+
+        .admin-box {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        input,
+        button {
+            padding: 8px 12px;
+            margin: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: #fff;
+        }
+
+        .yes {
+            color: green;
+            font-weight: bold;
+        }
+
+        .no {
+            color: red;
+            font-weight: bold;
+        }
+
+        .toggle-btn {
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+
+            table,
+            tr,
+            td,
+            th {
+                font-size: 12px;
+            }
+
+            input {
+                width: 100%;
+            }
+
+            button {
+                font-size: 12px;
+                padding: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-box">
+        <h2>Admin Login</h2>
+        <input type="password" id="adminKey" placeholder="Admin Password">
+        <button onclick="loadAdmin()">Login</button>
+
+        <hr>
+
+        <input type="text" id="searchBox" placeholder="Search registration">
+
+        <div id="adminTable">Please login to view data.</div>
+
+    </div>
+    <div id="previewModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999;">
+        <div style="width:90%; height:90%; background:#fff; margin:5% auto; position:relative;">
+            <button onclick="closePreview()" style="position:absolute; top:10px; right:10px;">Close</button>
+            <iframe id="previewFrame" style="width:100%;height:100%;border:none;"></iframe>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        async function loadAdmin() {
+            const key = document.getElementById("adminKey").value.trim();
+            const tableDiv = document.getElementById("adminTable");
+
+            tableDiv.innerHTML = "Loading...";
+
+            const res = await fetch(`${API_URL}?admin=list&key=${encodeURIComponent(key)}`);
+            const data = await res.json();
+
+            if (!data.success) {
+                tableDiv.innerHTML = "Access denied.";
+                return;
+            }
+
+            renderAdminTable(data.data);
+        }
+
+        function renderAdminTable(rows) {
+            const tableDiv = document.getElementById("adminTable");
+            let html = `
+                <div style="overflow-x:auto">
+                <table>
+                <tr>
+                    <th>Reg No</th>
+                    <th>Name</th>
+                    <th>Event</th>
+                    <th>Result</th>
+                    <th>Certificate</th>
+                    <th>Actions</th>
+                </tr>
+            `;
+            rows.forEach(r => {
+                html += `
+                <tr>
+                    <td>${r.regNo}</td>
+                    <td>${r.name}</td>
+                    <td>${r.eventTitle}</td>
+                    <td>
+                    <input 
+                        type="text" 
+                        value="${r.result || ""}" 
+                        style="width:120px"
+                        onchange="updateResult(${r.row}, this.value)"
+                    />
+                    </td>
+                    <td class="${r.certificateIssued === "Yes" ? "yes" : "no"}">
+                    ${r.certificateIssued}
+                    </td>
+                    <td>
+                    ${r.certificateIssued !== "Yes"
+                        ? `<button onclick="issueCert(${r.row})">Issue Cert</button>`
+                        : `<button onclick="previewCert('${r.certificateUrl}')">Preview</button>`
+                    }
+                    </td>
+                </tr>
+                `;
+            });
+            html += "</table></div>";
+            tableDiv.innerHTML = html;
+        }
+
+        async function updateResult(row, value) {
+            const key = document.getElementById("adminKey").value.trim();
+            const res = await fetch(
+                `${API_URL}?admin=result&row=${row}&value=${encodeURIComponent(value)}&key=${encodeURIComponent(key)}`
+            );
+            const data = await res.json();
+            if (!data.success) {
+                alert("Failed to update result");
+            }
+        }
+
+        async function issueCert(row) {
+            if (!confirm("Issue certificate for this participant?")) return;
+            const key = document.getElementById("adminKey").value.trim();
+            try {
+                const res = await fetch(
+                    `${API_URL}?admin=issue&row=${row}&key=${encodeURIComponent(key)}`
+                );
+                const data = await res.json();
+                if (!data.success) {
+                    alert(data.error || "Failed to issue certificate.");
+                    return;
+                }
+                alert("Certificate issued successfully.");
+                loadAdmin();
+            } catch (err) {
+                alert("Network error.");
+            }
+        }
+
+        function getDrivePreviewUrl(url) {
+            const match = url.match(/\/d\/([^/]+)/);
+            if (!match) return url;
+            return `https://drive.google.com/file/d/${match[1]}/preview`;
+        }
+
+        function previewCert(url) {
+            if (!url) {
+                alert("No certificate found");
+                return;
+            }
+            document.getElementById("previewFrame").src = getDrivePreviewUrl(url);
+            document.getElementById("previewModal").style.display = "block";
+        }
+
+        function closePreview() {
+            document.getElementById("previewFrame").src = "";
+            document.getElementById("previewModal").style.display = "none";
+        }
+
+        document.getElementById("searchBox").addEventListener("input", function () {
+            const value = this.value.toLowerCase();
+            document.querySelectorAll("#adminTable tr").forEach((row, index) => {
+                if (index === 0) return;
+                row.style.display = row.innerText.toLowerCase().includes(value)
+                    ? ""
+                    : "none";
+            });
+        });
+    </script>
+</body>
+
+</html>

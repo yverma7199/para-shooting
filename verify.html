@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Certificate Verification | PSAI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="form-section">
+  <h2>Certificate Verification</h2>
+  <div id="verifyOutput">Verifying certificate...</div>
+</section>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzRiSw26NHqrrD2oxFERixTzKJVwubMl_knuTG3Ke7dZHWhOiQQqdG7MkCEUonQUHhwrw/exec";
+
+const params = new URLSearchParams(window.location.search);
+const regNo = params.get("reg");
+
+if (!regNo) {
+  document.getElementById("verifyOutput").innerText = "Invalid verification link.";
+} else {
+  fetch(`${API_URL}?verify=${encodeURIComponent(regNo)}`)
+    .then(r => r.json())
+    .then(data => {
+      if (!data.success) {
+        document.getElementById("verifyOutput").innerText = "Certificate not found or invalid.";
+        return;
+      }
+
+      document.getElementById("verifyOutput").innerHTML = `
+        <p><strong>Name:</strong> ${data.name}</p>
+        <p><strong>Event:</strong> ${data.event}</p>
+        <p><strong>Registration No:</strong> ${data.regNo}</p>
+        <p style="color:green"><strong>Certificate Verified ✔</strong></p>
+      `;
+    });
+}
+</script>
+
+</body>
+</html>

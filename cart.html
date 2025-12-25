@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Your Cart | PSAI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Para Shooting Logo" class="logo">
+                <div class="logo-text">
+                    <div class="logo-title">Para Shooting</div>
+                    <div class="logo-subtitle">Association of India</div>
+                </div>
+            </div>
+            <nav id="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="events.html">Events</a>
+                <a href="results.html">Results</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html" class="cart-link active">🛒 (<span id="cart-count">0</span>)</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <svg id="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg id="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" style="display: none;">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="downloads.html">Downloads</a>
+            <a href="events.html">Events</a>
+            <a href="results.html">Results</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-link active">🛒 (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+    <section class="page-hero">
+        <div class="page-hero-content container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Cart</span>
+            </div>
+            <h1>CART</h1>
+        </div>
+    </section>
+    <section class="cart-page">
+        <div class="container cart-layout">
+            <div class="cart-items">
+                <h2>Your Cart</h2>
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Category</th>
+                            <th>Fee</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartTableBody"></tbody>
+                </table>
+            </div>
+            <div class="cart-totals">
+                <h3>Cart totals</h3>
+                <div class="totals-row">
+                    <span>Total</span>
+                    <strong>₹<span id="cartTotal">0</span></strong>
+                </div>
+                <a href="checkout.html" class="primary-btn full-width">Proceed to checkout</a>
+            </div>
+        </div>
+    </section>
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="logo.png" alt="Para Shooting Logo" class="footer-logo">
+                    <p>Empowering para athletes to achieve excellence in shooting sports.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="downloads.html">Downloads</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@parashooting.in</p>
+                    <p>Phone: +91 11 1234 5678</p>
+                    <p>New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Para Shooting Association of India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        renderCart();
+        
+        document.addEventListener("DOMContentLoaded", updateCartCount);
+    </script>
+
+</body>
+
+</html>

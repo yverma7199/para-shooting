@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Event Details | Para Shooting Association of India</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <header id="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Para Shooting Logo" class="logo">
+                <div class="logo-text">
+                    <div class="logo-title">Para Shooting</div>
+                    <div class="logo-subtitle">Association of India</div>
+                </div>
+            </div>
+            <nav id="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="events.html">Events</a>
+                <a href="results.html">Results</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <svg id="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg id="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" style="display: none;">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="downloads.html">Downloads</a>
+            <a href="events.html">Events</a>
+            <a href="results.html">Results</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+    <section class="page-hero">
+        <div class="page-hero-content container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="events.html">Events</a>
+                <span>/</span>
+                <span id="breadcrumbEvent">Event Details</span>
+            </div>
+            <h1 id="eventTitle">Event Title</h1>
+            <p id="eventSubtitle">Event subtitle / short description</p>
+        </div>
+    </section>
+    <section class="event-details-1">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Event Information</h2>
+                <div class="section-underline"></div>
+            </div>
+            <div class="event-details-grid">
+                <div class="event-details-content">
+                    <p id="eventDescription">
+                        Event description will appear here.
+                    </p>
+
+                    <ul class="event-info-list">
+                        <li><strong>Date:</strong> <span id="eventDate"></span></li>
+                        <li><strong>Venue:</strong> <span id="eventVenue"></span></li>
+                        <li><strong>Category:</strong> <span id="eventCategory"></span></li>
+                    </ul>
+                    <a href="events.html#registration" class="primary-btn">
+                        Register for this Event
+                    </a>
+                </div>
+                <div class="event-details-sidebar">
+                    <div class="event-sidebar-card">
+                        <h3>Important Notes</h3>
+                        <p>
+                            Participants must carry valid ID and classification
+                            documents on the day of the event.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="logo.png" alt="Para Shooting Logo" class="footer-logo">
+                    <p>Empowering para athletes to achieve excellence in shooting sports.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="downloads.html">Downloads</a>
+                    <a href="events.html">Events</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@parashooting.in</p>
+                    <p>Phone: +91 11 1234 5678</p>
+                    <p>New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Para Shooting Association of India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", updateCartCount);
+
+        const params = new URLSearchParams(window.location.search);
+        const eventId = params.get("id");
+
+        const event = EVENTS_DATA.find(e => e.id === eventId);
+
+        if (event) {
+            document.getElementById("eventTitle").innerText = event.title;
+            document.getElementById("eventSubtitle").innerText = event.subtitle;
+            document.getElementById("breadcrumbEvent").innerText = event.title;
+            document.getElementById("eventDate").innerText = event.date;
+            document.getElementById("eventVenue").innerText = event.venue;
+            document.getElementById("eventCategory").innerText = event.category;
+            document.getElementById("eventDescription").innerText = event.description;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Events & News | Para Shooting Association of India</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <header id="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Para Shooting Logo" class="logo">
+                <div class="logo-text">
+                    <div class="logo-title">Para Shooting</div>
+                    <div class="logo-subtitle">Association of India</div>
+                </div>
+            </div>
+            <nav id="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="events.html" class="active">Events</a>
+                <a href="results.html">Results</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <svg id="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg id="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" style="display: none;">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="downloads.html">Downloads</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="results.html">Results</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-link">🛒 (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+    <section class="page-hero">
+        <div class="page-hero-content container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Events</span>
+            </div>
+            <h1>News & Events</h1>
+            <p>Latest competitions, announcements, and registrations</p>
+        </div>
+    </section>
+    <section class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Upcoming & Recent Events</h2>
+                <div class="section-underline"></div>
+            </div>
+
+            <div class="events-grid" id="eventsGrid"></div>
+        </div>
+    </section>
+    <section class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Latest News</h2>
+                <div class="section-underline"></div>
+            </div>
+
+            <div class="events-content" id="newsContent"></div>
+        </div>
+    </section>
+    <section class="event-form-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Event Registration</h2>
+                <div class="section-underline"></div>
+            </div>
+            <form class="event-form" onsubmit="return false;">
+                <div class="form-group">
+                    <div class="form-group">
+                        <label for="mainCategory">Select Category</label>
+                        <select id="mainCategory" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="Rifle">Rifle</option>
+                            <option value="Pistol">Pistol</option>
+                            <option value="Shotgun">Shotgun</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="form-group">
+                        <label>Select Events</label>
+                        <div id="eventSelectList"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="total-amount-box">
+                        Total Amount: ₹<span id="totalAmount">0</span>
+                    </div>
+                </div>
+                <button type="button" class="primary-btn" onclick="addSelectedEventsToCart()">
+                    Add to Cart
+                </button>
+            </form>
+        </div>
+    </section>
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="logo.png" alt="Para Shooting Logo" class="footer-logo">
+                    <p>Empowering para athletes to achieve excellence in shooting sports.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="downloads.html">Downloads</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@parashooting.in</p>
+                    <p>Phone: +91 11 1234 5678</p>
+                    <p>New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Para Shooting Association of India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", updateCartCount);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const eventsGrid = document.getElementById("eventsGrid");
+            if (eventsGrid && window.EVENTS_DATA) {
+                EVENTS_DATA.forEach(ev => {
+                    const card = document.createElement("div");
+                    card.className = "event-card";
+                    card.innerHTML = `
+                        <div class="event-date">${ev.date}</div>
+                        <h3>${ev.title}</h3>
+                        <p>${ev.subtitle || ""}</p>
+                        <a class="event-link" href="event-details.html?id=${ev.id}">
+                            View Details
+                        </a>
+                    `;
+                    eventsGrid.appendChild(card);
+                });
+            }
+
+            const newsContent = document.getElementById("newsContent");
+            if (newsContent && window.NEWS_DATA) {
+                NEWS_DATA.forEach(news => {
+                    const item = document.createElement("div");
+                    item.className = "event-item";
+                    item.innerHTML = `
+                        <div class="event-details">
+                            <h3>${news.title}</h3>
+                            <p>${news.summary}</p>
+                            <span class="event-date">${news.date}</span>
+                            ${news.type === "pdf"
+                            ? `<a class="download-btn-1" href="${news.pdf}" target="_blank">Download</a>`
+                            : `<a class="download-btn-1" href="news-details.html?id=${news.id}">Read More</a>`
+                        }
+                        </div>
+                    `;
+                    newsContent.appendChild(item);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
